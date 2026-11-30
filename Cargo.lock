@@ -1611,20 +1611,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "egor_glue"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c91ca1e9a6ec1f8c5e3513aeec3d608ab97fbeb84cc5468a352ccbc49f9a97d"
-dependencies = [
- "color",
- "egor_app 0.10.0",
- "egor_render 0.10.0",
- "glam 0.30.10",
- "glyphon",
- "lyon",
-]
-
-[[package]]
 name = "egor_render"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5309,7 +5295,6 @@ dependencies = [
  "console_error_panic_hook",
  "cosmic-text 0.19.0",
  "egor",
- "egor_glue",
  "env_logger",
  "naia-client",
  "naia-server",
@@ -5358,7 +5343,6 @@ name = "starbloom-camera"
 version = "0.6.12"
 dependencies = [
  "bevy_ecs",
- "egor_glue",
  "starbloom-base",
 ]
 
@@ -5383,7 +5367,6 @@ version = "0.6.12"
 dependencies = [
  "bevy_ecs",
  "egor",
- "egor_glue",
  "log",
  "starbloom-base",
  "starbloom-derive",
