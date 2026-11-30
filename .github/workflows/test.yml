@@ -21,3 +21,18 @@ jobs:
         run: sudo apt-get update && sudo apt-get install libudev-dev -y
       - name: TEST!
         run: cargo test --release --features desktop_build -j 256
+  
+  test-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install cargo-binstall
+        uses: cargo-bins/cargo-binstall@main
+      - name: Install trunk
+        run: cargo binstall trunk
+      - name: Install libudev
+        run: sudo apt-get update && sudo apt-get install libudev-dev -y
+      - name: Add wasm32-unknown-unknown target
+        run: rustup target add wasm32-unknown-unknown
+      - name: Build
+        run: trunk build --release --features web_build
