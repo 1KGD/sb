@@ -1,5 +1,5 @@
 use bevy_ecs::prelude::*;
-use egor::*;
+use egor::render::camera::*;
 use starbloom_base::*;
 
 pub struct CameraPlugin;
