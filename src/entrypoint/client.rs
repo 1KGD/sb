@@ -46,6 +46,7 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
     fonts.families.append(&mut newfam);
 
     let mut offscreen: Option<OffscreenTarget> = None;
+    let mut offscreen_texture: Option<Texture> = None;
 
     App::new()
         .title(&title)
@@ -55,6 +56,8 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
                     ctx.gfx
                         .create_offscreen(MIN_DIMENSION.x as u32, MIN_DIMENSION.y as u32),
                 );
+
+                offscreen_texture = Some(ctx.gfx.offscreen_as_texture(offscreen.as_mut().unwrap()));
 
                 ctx.gfx
                     .load_font(include_bytes!("../../assets/fonts/PS.ttf"));
@@ -121,9 +124,6 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
                 });
             world.get_non_send_mut::<Egui>().unwrap().0 = std::ptr::null_mut();
 
-            let offscreen_texture: Texture =
-                ctx.gfx.offscreen_as_texture(offscreen.as_mut().unwrap());
-
             #[cfg(feature = "debug_ui")]
             egui::Window::new("Debug").show(ctx.egui_ctx, |ui: &mut egui::Ui| {
                 ui.label(format!(
@@ -133,7 +133,12 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
                     ctx.timer.frame
                 ));
             });
+
             let (dim, pos) = compute_offscreen_texture_scale(ctx.gfx.screen_size());
-            ctx.gfx.rect().texture(&offscreen_texture).size(dim).at(pos);
+            ctx.gfx
+                .rect()
+                .texture(offscreen_texture.as_ref().unwrap())
+                .size(dim)
+                .at(pos);
         });
 }

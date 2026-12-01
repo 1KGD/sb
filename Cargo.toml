@@ -138,7 +138,13 @@ client = [
 singleplayer = ["client", "server"]
 
 mobile_build = ["intro", "mobile", "env_logger", "singleplayer", "multiplayer"]
-desktop_build = ["intro", "env_logger", "singleplayer", "remote_host", "dep:openssl"]
+desktop_build = [
+    "intro",
+    "env_logger",
+    "singleplayer",
+    "remote_host",
+    "dep:openssl",
+]
 web_build = ["intro", "web", "singleplayer", "multiplayer"]
 server_build = ["env_logger", "remote_host"]
 
