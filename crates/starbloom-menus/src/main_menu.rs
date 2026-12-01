@@ -8,8 +8,13 @@ pub(crate) fn render_main_menu(ui: NonSend<Egui>, mut state_manager: ResMut<Clie
             state_manager.switch(ClientState::Mainloop);
         }
 
+        if ui.button("Exit").clicked() {
+            panic!("Whoops... Well, it did exit...");
+        }
+
         ui.group(|ui: &mut egui::Ui| {
             ui.label(format!("v{VERSION}"));
+
             let repo_url: &str = env!("CARGO_PKG_REPOSITORY");
             if ui.link(repo_url).clicked() {
                 let _ = webbrowser::open(repo_url); // We don't care if this fails
