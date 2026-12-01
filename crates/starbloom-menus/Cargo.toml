@@ -4,7 +4,9 @@ version.workspace = true
 authors.workspace = true
 license.workspace = true
 edition.workspace = true
+repository.workspace = true
 
 [dependencies]
 starbloom-core-shared.workspace = true
 starbloom-core-client.workspace = true
+webbrowser = "1.2.8" # Might move to workspace if other things need to open a url

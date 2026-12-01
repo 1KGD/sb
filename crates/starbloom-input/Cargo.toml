@@ -4,6 +4,7 @@ description = "sub-package for starbloom"
 license.workspace = true
 version.workspace = true
 edition.workspace = true
+repository.workspace = true
 
 [dependencies]
 starbloom-base.workspace = true

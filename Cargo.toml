@@ -1,6 +1,7 @@
 [workspace.package]
 version = "0.6.13"
 authors = ["John Schiefelbein"]
+repository = "https://github.com/1kgd/sb"
 license = "MIT"
 edition = "2024"
 
@@ -76,7 +77,7 @@ version.workspace = true
 license.workspace = true
 edition.workspace = true
 homepage = "https://sb.readthedocs.io"
-repository = "https://github.com/1kgd/sb"
+repository.workspace = true
 publish = true
 
 [dependencies]

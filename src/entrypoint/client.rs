@@ -90,14 +90,19 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
 
                     style.visuals.override_text_color =
                         Some(egui::Color32::from_hex("#193d3f").unwrap());
+                    style.visuals.widgets.hovered.bg_fill =
+                        egui::Color32::from_hex("#ffe762").unwrap();
                     style.visuals.window_fill = egui::Color32::from_hex("#ffe762").unwrap();
-                    style.visuals.extreme_bg_color = egui::Color32::from_hex("#63c64d").unwrap();
+                    style.visuals.widgets.active.bg_fill =
+                        egui::Color32::from_hex("#63c64d").unwrap();
                     style.visuals.striped = true;
                     style.visuals.interact_cursor = Some(egui::CursorIcon::PointingHand);
                     style.interaction.selectable_labels = false;
                     style.visuals.window_highlight_topmost = false;
                     style.visuals.window_stroke.color = egui::Color32::BLACK;
                     style.visuals.window_stroke.width = 1.;
+
+                    style.compact_menu_style = true;
 
                     style.spacing.scroll.floating = false;
                 });
