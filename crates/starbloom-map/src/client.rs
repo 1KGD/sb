@@ -19,8 +19,8 @@ fn request_chunks(
 ) {
     let viewport: Rect = main_camera.viewport(frame_data.screen_size);
 
-    let min: IVec2 = (viewport.min() / CHUNK_SIZE).as_ivec2() - IVec2::ONE;
-    let max: IVec2 = (viewport.max() / CHUNK_SIZE).as_ivec2() + IVec2::ONE;
+    let min: IVec2 = (viewport.min() / consts::CHUNK_SIZE).as_ivec2() - IVec2::ONE;
+    let max: IVec2 = (viewport.max() / consts::CHUNK_SIZE).as_ivec2() + IVec2::ONE;
 
     for x in min.x..max.x {
         for y in min.y..max.y {
@@ -65,12 +65,12 @@ fn render_chunks(
                     let tile = tile_regestry.get_tile_by_idx(tile_idx);
                     if let Some(texture) = tile.texture {
                         let pos: Vec2 = main_camera.world_to_screen(
-                            vec2(x as f32, y as f32) * TILE_SIZE + chunk.get_world_pos(),
+                            vec2(x as f32, y as f32) * consts::TILE_SIZE + chunk.get_world_pos(),
                         );
                         renderer
                             .rect()
                             .texture(texture.resolve(&texture_regestry))
-                            .size(vec2(TILE_SIZE, TILE_SIZE))
+                            .size(vec2(consts::TILE_SIZE, consts::TILE_SIZE))
                             .at(pos);
                     }
                 }

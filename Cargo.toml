@@ -33,6 +33,7 @@ starbloom-intro = { version = "^0", path = "./crates/starbloom-intro" }
 starbloom-menus = { version = "^0", path = "./crates/starbloom-menus" }
 starbloom-map = { version = "^0", path = "./crates/starbloom-map" }
 starbloom-tiles = { version = "^0", path = "./crates/starbloom-tiles" }
+starbloom-worldgen = { version = "^0", path = "./crates/starbloom-worldgen" }
 
 rand = { version = "0.10.3", default-features = false, features = [
     "std",
@@ -90,6 +91,7 @@ starbloom-intro = { workspace = true, optional = true }
 starbloom-bootstrap.workspace = true
 starbloom-menus.workspace = true
 starbloom-map.workspace = true
+starbloom-worldgen = { workspace = true, optional = true }
 egor.workspace = true                                                 # Not optional due to math requirement
 bevy_ecs.workspace = true
 web-sys = { workspace = true, optional = true }
@@ -127,7 +129,11 @@ remote_host = [
     "starbloom-networking?/server",
 ]
 
-server = ["starbloom-core-server/enabled", "starbloom-derive/server"]
+server = [
+    "starbloom-core-server/enabled",
+    "starbloom-derive/server",
+    "dep:starbloom-worldgen",
+]
 client = [
     "starbloom-core-client/enabled",
     "starbloom-networking?/client",
