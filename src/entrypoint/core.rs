@@ -4,6 +4,8 @@ use starbloom_core_shared::prelude::*;
 #[cfg(feature = "client")]
 use starbloom_map::*;
 use starbloom_tiles::*;
+#[cfg(feature="server")]
+use starbloom_worldgen::*;
 
 use crate::entrypoint::player::*;
 
@@ -29,6 +31,7 @@ const CORE_CLIENT_PLUGINS: &'static [&dyn Plugin<ClientPlugin>] = &[
 const CORE_SERVER_PLUGINS: &'static [&dyn Plugin<ServerPlugin>] = &[
     &PlayerServerPlugin,
     &MapServerPlugin,
+    &WorldgenServerPlugin,
     #[cfg(feature = "remote_host")]
     &starbloom_networking::ServerNetworkingPlugin,
 ];

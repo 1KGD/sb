@@ -4,8 +4,6 @@ use starbloom_core_shared::prelude::*;
 
 #[sided(Client)]
 
-pub const TILE_SIZE: f32 = 16.;
-
 pub type TileRepr = u16;
 
 mod grass;

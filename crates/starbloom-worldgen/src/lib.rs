@@ -1,15 +1,14 @@
 use noise::Simplex;
 
 use starbloom_core_shared::prelude::*;
-use starbloom_map::*;
 
 mod biome;
 
 use crate::biome::*;
 
-pub struct WorldgenPlugin;
+pub struct WorldgenServerPlugin;
 
-impl Plugin<ServerPlugin> for WorldgenPlugin {
+impl Plugin<ServerPlugin> for WorldgenServerPlugin {
     fn create(&self, world: &mut World, _schedule: &mut Schedule) {
         world.insert_resource(WorldgenProvider::new(0));
     }
@@ -29,7 +28,10 @@ impl WorldgenProvider {
         }
     }
 
-    pub fn generate_chunk_data(_chunk_pos: IVec2) -> [[u16; CHUNK_DIM]; CHUNK_DIM] {
-        [[1; CHUNK_DIM]; CHUNK_DIM]
+    pub fn generate_chunk_data(
+        &self,
+        _chunk_pos: IVec2,
+    ) -> [[u16; consts::CHUNK_DIM]; consts::CHUNK_DIM] {
+        [[1; consts::CHUNK_DIM]; consts::CHUNK_DIM]
     }
 }

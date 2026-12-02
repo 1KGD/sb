@@ -5073,6 +5073,7 @@ dependencies = [
  "starbloom-menus",
  "starbloom-networking",
  "starbloom-tiles",
+ "starbloom-worldgen",
  "wasm-logger",
  "web-sys",
 ]
@@ -5173,6 +5174,7 @@ dependencies = [
  "starbloom-core-server",
  "starbloom-core-shared",
  "starbloom-tiles",
+ "starbloom-worldgen",
 ]
 
 [[package]]
@@ -5229,7 +5231,6 @@ dependencies = [
  "bevy_ecs",
  "noise",
  "starbloom-core-shared",
- "starbloom-map",
 ]
 
 [[package]]
