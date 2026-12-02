@@ -34,6 +34,10 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: "${{matrix.os}}"
       - name: Get latest commit
         run: git pull
       - name: Install libudev
@@ -100,6 +104,10 @@ jobs:
       BIN_PATH: ./target/release/starbloom_${{matrix.filestub}}${{matrix.filesuffix}}
     steps:
       - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: "${{matrix.os}}"
       - name: Get latest commit
         run: git pull
       - name: Install libudev
