@@ -203,6 +203,7 @@ jobs:
     needs: bump
     permissions:
       id-token: write
+    if: false
     steps:
       - uses: actions/checkout@v7
       - name: Get latest commit
