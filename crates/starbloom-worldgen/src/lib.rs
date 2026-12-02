@@ -42,7 +42,6 @@ impl WorldgenProvider {
                     .round() as u16;
             }
         }
-        debug!("{:#?}", result);
         result
     }
 }
