@@ -17,6 +17,7 @@ impl ServerStateManager {
     }
 }
 
+/// Whatever state the server is in.
 #[derive(SystemSet, Hash, Debug, PartialEq, Eq, Clone, Copy)]
 pub enum ServerState {
     // TODO: Add world load state
@@ -44,6 +45,7 @@ impl Plugin<ServerPlugin> for ServerStepPlugin {
     }
 }
 
+/// ECS system sets for the server.
 #[derive(SystemSet, Hash, Debug, PartialEq, Eq, Clone, Copy)]
 pub enum ServerStep {
     ReceivePackets,

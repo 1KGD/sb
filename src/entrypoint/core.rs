@@ -9,8 +9,10 @@ use starbloom_worldgen::*;
 
 use crate::entrypoint::player::*;
 
+// The core plugins that both the client and server need, regardless of the presense of the other.
 const CORE_SHARED_PLUGINS: &'static [&dyn Plugin<SharedPlugin>] = &[&DefaultTilePlugin];
 
+// The core plugins that should only exist in a build with a client
 #[cfg(feature = "client")]
 const CORE_CLIENT_PLUGINS: &'static [&dyn Plugin<ClientPlugin>] = &[
     &ClientStatePlugin,
@@ -27,6 +29,7 @@ const CORE_CLIENT_PLUGINS: &'static [&dyn Plugin<ClientPlugin>] = &[
     &starbloom_menus::MenusPlugin,
 ];
 
+// The cor plugins that should only exist in a build with a server (does not have to be networked)
 #[cfg(feature = "server")]
 const CORE_SERVER_PLUGINS: &'static [&dyn Plugin<ServerPlugin>] = &[
     &PlayerServerPlugin,
@@ -40,6 +43,7 @@ const CORE_SERVER_PLUGINS: &'static [&dyn Plugin<ServerPlugin>] = &[
 pub fn main() {
     let modded: bool = false;
 
+    // Setup the wasm-specific env with the logger and panic hook.
     #[cfg(feature = "web")]
     {
         use std::panic;
@@ -65,6 +69,7 @@ pub fn main() {
         }));
     }
 
+    // Configure the native logger.
     #[cfg(feature = "env_logger")]
     env_logger::builder()
         .format_timestamp(None)
@@ -80,6 +85,7 @@ pub fn main() {
 
     info!("STARBLOOM v{}", VERSION);
 
+    // Init ECS.
     let mut world: World = World::new();
     let mut schedule: Schedule = Schedule::default();
 
@@ -97,10 +103,12 @@ pub fn main() {
         plugin.create(&mut world, &mut schedule);
     }
 
+    // If dedicated server, launch.
     #[cfg(not(feature = "client"))]
     #[cfg(feature = "remote_host")]
     crate::server::main(world, schedule, modded);
 
+    // Otherwise, start the client.
     #[cfg(feature = "client")]
     crate::entrypoint::client::main(world, schedule, modded);
 }

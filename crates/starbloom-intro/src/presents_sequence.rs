@@ -1,8 +1,10 @@
 use crate::*;
 
+/// How long it takes (in seconds)
 #[sided(Client)]
 const SEQUENCE_TIME: f32 = 7.;
 
+/// What the illegebly green scrawl in the background is.
 #[sided(Client)]
 const TEXT: &'static str = include_str!("../../../Cargo.toml"); // Rule of cool
 
@@ -16,6 +18,7 @@ impl Plugin<ClientPlugin> for PresentsSequencePlugin {
     }
 }
 
+// Lovely, just lovely...
 #[sided(Client)]
 fn all_the_text_stuff_in_one_system(
     mut renderer: NonSendMut<Renderer>,

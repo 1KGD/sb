@@ -1,5 +1,6 @@
 use crate::*;
 
+/// How long it takes (in seconds)
 #[sided(Client)]
 const SEQUENCE_TIME: f32 = 5.;
 

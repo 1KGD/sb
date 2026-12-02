@@ -14,6 +14,7 @@ impl Plugin<ServerPlugin> for WorldgenServerPlugin {
     }
 }
 
+/// Provides the generated tile data for chunks.
 pub struct WorldgenProvider {
     biome_noise: Simplex,
     _biomes: std::collections::HashMap<&'static str, Biome>,

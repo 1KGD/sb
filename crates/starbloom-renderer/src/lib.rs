@@ -5,6 +5,7 @@ use egor::render::*;
 
 pub const MIN_DIMENSION: IVec2 = ivec2((1.77777 * 256.) as i32 + 1, 256);
 
+/// Thread-safe information about the current frame
 #[derive(Resource)]
 pub struct FrameData {
     pub screen_size: Vec2,
@@ -22,6 +23,7 @@ impl From<&FrameContext<'_>> for FrameData {
     }
 }
 
+/// The EGUI tie-in for the ECS
 pub struct Egui(pub *const egui::Context);
 
 impl Egui {
@@ -38,6 +40,7 @@ impl std::ops::Deref for Egui {
     }
 }
 
+/// The egor graphics-context tie-in for the ECS
 pub struct Renderer<'a>(pub *mut Graphics<'a>);
 
 impl<'a> Renderer<'a> {

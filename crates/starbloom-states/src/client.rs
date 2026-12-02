@@ -17,6 +17,7 @@ impl ClientStateManager {
     }
 }
 
+/// What the client should be doing.
 #[derive(SystemSet, Hash, Debug, PartialEq, Eq, Clone, Copy)]
 pub enum ClientState {
     Bootstrap,
@@ -48,6 +49,7 @@ impl Plugin<ClientPlugin> for ClientStepPlugin {
     }
 }
 
+/// Individual steps for the client
 #[derive(SystemSet, Hash, Debug, PartialEq, Eq, Clone, Copy)]
 pub enum ClientStep {
     Prepare,

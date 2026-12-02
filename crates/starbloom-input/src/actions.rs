@@ -1,5 +1,6 @@
 use egor::input::*;
 
+/// Actions the player can take.
 #[derive(PartialEq)]
 pub enum Action {
     Up,
@@ -8,6 +9,7 @@ pub enum Action {
     Right,
 }
 
+/// WHat keys corrospond to an action
 static ACTION_KEYMAP: std::sync::LazyLock<Vec<(Action, Vec<KeyCode>)>> =
     std::sync::LazyLock::new(|| {
         vec![

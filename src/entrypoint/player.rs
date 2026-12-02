@@ -5,9 +5,11 @@ use starbloom_core_shared::prelude::*;
 
 use egor::math::Rect;
 
+// How fast the player moves, in world pixels/sec
 #[sided(Client)]
 const PLAYER_SPEED: f32 = 200.;
 
+// The font size of remote player names
 #[sided(Client)]
 const PLAYER_NAME_FNT_SIZE: f32 = 16.;
 
@@ -32,6 +34,7 @@ pub struct PlayerClientPlugin;
 #[sided(Server)]
 pub struct PlayerServerPlugin;
 
+// The handle for the player texture asset.
 #[sided(Client)]
 #[derive(Component, Debug, Clone, Copy)]
 struct PlayerTexture;
@@ -60,6 +63,7 @@ impl Plugin<ServerPlugin> for PlayerServerPlugin {
     }
 }
 
+// Draw all the players (local and remote)
 #[sided(Client)]
 fn render_players(
     query: Query<&Position, With<Player>>,
@@ -78,6 +82,7 @@ fn render_players(
     }
 }
 
+// Draw the remote player names.
 #[sided(Client)]
 fn render_player_names(
     query: Query<(&Position, &RemotePlayer), With<Player>>,
@@ -99,6 +104,7 @@ fn render_player_names(
     }
 }
 
+// TODO: move the player movement to the server, with client-side prediction.
 #[sided(Client)]
 fn update_local_player(
     mut query: Query<&mut Position, With<LocalPlayer>>,

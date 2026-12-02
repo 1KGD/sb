@@ -1,13 +1,16 @@
 use crate::*;
 
+/// Empty tile. Completely skips rendering.
 #[sided(Client)]
 #[derive(Component, Debug, Clone, Copy)]
 pub struct Air;
 
+/// Flat green square.
 #[sided(Client)]
 #[derive(Component, Debug, Clone, Copy)]
 pub struct Grass;
 
+/// Green square with light-green lines.
 #[sided(Client)]
 #[derive(Component, Debug, Clone, Copy)]
 pub struct GrassRough;

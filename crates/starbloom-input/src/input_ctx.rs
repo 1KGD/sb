@@ -5,6 +5,7 @@ use egor::input::*;
 
 use crate::actions::*;
 
+/// Reports player input.
 #[derive(Default, Resource)]
 pub struct InputCtx {
     key_states: HashMap<KeyCode, bool>,

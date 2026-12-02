@@ -28,6 +28,7 @@ impl Plugin<ClientPlugin> for TitleSequencePlugin {
     }
 }
 
+/// An individual falling "star".
 #[sided(Client)]
 #[derive(Component)]
 #[require(Position)]

@@ -11,6 +11,7 @@ mod plugin;
 
 pub use crate::plugin::*;
 
+/// Individual units of the world.
 #[derive(Debug)]
 pub struct Tile {
     pub entity: Entity,
@@ -37,6 +38,7 @@ impl Tile {
     }
 }
 
+/// A regresty for every tile.
 #[derive(Resource)]
 pub struct TileRegestry {
     ids: std::collections::BTreeMap<TileRepr, Entity>,

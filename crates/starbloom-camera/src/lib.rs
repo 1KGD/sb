@@ -10,6 +10,7 @@ impl Plugin<ClientPlugin> for CameraPlugin {
     }
 }
 
+/// The main camera. It typically tracks the local player.
 #[derive(Resource, Default)]
 pub struct MainCamera(Camera);
 

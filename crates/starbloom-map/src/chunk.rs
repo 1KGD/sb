@@ -1,6 +1,7 @@
 use starbloom_core_shared::prelude::*;
 use starbloom_tiles::*;
 
+/// A section of the world.
 #[derive(Component, Default)]
 pub struct Chunk {
     pub(crate) pos: IVec2,

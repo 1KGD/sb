@@ -1,6 +1,7 @@
 use proc_macro::*;
 use quote::quote;
 
+/// DEAR FUTURE SELF: This was a bad idea. I realize that now
 #[proc_macro_derive(StateSetManager)]
 pub fn derive_state_set_manager(input: TokenStream) -> TokenStream {
     let input: syn::DeriveInput = syn::parse_macro_input!(input as syn::DeriveInput);
@@ -34,6 +35,7 @@ pub fn derive_state_set_manager(input: TokenStream) -> TokenStream {
     TokenStream::from(syn::Error::new(input.ident.span(), "Not a struct").to_compile_error())
 }
 
+/// Declare something as only existing on either the client or server. In a build that does not include the declared "side", it is stripped out.
 #[proc_macro_attribute]
 #[allow(unreachable_code, unused)]
 pub fn sided(attr: TokenStream, item: TokenStream) -> TokenStream {

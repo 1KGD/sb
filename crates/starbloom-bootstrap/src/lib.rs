@@ -19,6 +19,7 @@ impl Plugin<ClientPlugin> for BootstrapPlugin {
     }
 }
 
+/// Regesters and tracks all textures. I need to find a better way to do this.
 pub struct TextureRegestry {
     regestry: Vec<Texture>,
 }
@@ -101,6 +102,7 @@ pub enum AssetRequest {
     Texture(&'static [u8]),
 }
 
+/// An ECS component that stores an index in the TextureRegestry.
 #[derive(Component, Clone, Copy, Debug)]
 pub struct TextureAsset {
     id: usize,
@@ -115,6 +117,7 @@ impl TextureAsset {
     }
 }
 
+/// Load a texture into the regesty.
 pub fn declare_texture_asset(
     world: &mut World,
     texture_data: &'static [u8],

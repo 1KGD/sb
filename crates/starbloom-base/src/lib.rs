@@ -12,6 +12,7 @@ pub mod consts;
 #[cfg(feature = "client")]
 mod render;
 
+/// Determine if it is running on a phone in a wasm environment.
 #[cfg(feature = "web")]
 pub fn is_mobile_user_agent() -> bool {
     let user_agent = web_sys::window().and_then(|win| win.navigator().user_agent().ok());
@@ -33,6 +34,7 @@ pub const VERSION: &'static str = concatcp!(
     if cfg!(debug_assertions) { " DEV" } else { "" }
 );
 
+/// With the power of macro spaghetti and obscure std stuff, this constant is `true` if it is determined to be running on a phone (either as a native app or in a browser)
 #[allow(unreachable_code)] // The things we do for the sake of berevety...
 pub static IS_MOBILE: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
     #[cfg(target_os = "android")]
@@ -42,10 +44,15 @@ pub static IS_MOBILE: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
     false
 });
 
+/// The plugin only exists on the client
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct ClientPlugin;
+
+/// The plugin only exists on the server
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct ServerPlugin;
+
+/// The plugin exists on both the client and the server
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct SharedPlugin;
 
@@ -55,10 +62,12 @@ impl PluginScope for SharedPlugin {}
 
 pub trait PluginScope: Clone + Copy + PartialEq + Debug {}
 
+/// This is starting to look suspiciously like Bevy.
 pub trait Plugin<S: PluginScope> {
     fn create(&self, world: &mut World, schedule: &mut Schedule);
 }
 
+/// A utility component for anything in the ECS that has a "location".
 #[derive(Default, Component)]
 pub struct Position(Vec2);
 
