@@ -12,13 +12,13 @@ impl Plugin<ServerPlugin> for MapServerPlugin {
 fn spawn_requested_chunks(
     mut commands: Commands,
     mut requests: MessageReader<ChunkRequest>,
-    worldgen_provider: Res<WorldgenProvider>,
+    worldgen_provider: NonSend<WorldgenProvider>,
 ) {
     for request in requests.read() {
         debug!("Spawned chunk at {}", request.0);
         commands.spawn(Chunk {
             pos: request.0,
-            tiles: Some(worldgen_provider.generate_chunk_data(IVec2::ZERO)),
+            tiles: Some(worldgen_provider.generate_chunk_data(request.0)),
         });
     }
     requests.clear();
