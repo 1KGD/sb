@@ -38,12 +38,14 @@ fn render_ferris(
         .rect()
         .texture(texture.resolve(&texture_regestry))
         .size(*FERRIS_TEXTURE_SIZE)
+        .filter(TextureFilter::Nearest)
         .at(screen_size / 2. - *FERRIS_TEXTURE_SIZE / 2.);
 
     renderer
         .text("Made with Rust")
         .font("Pixelify Sans")
         .color(Color::WHITE)
+        .filter(TextureFilter::Nearest)
         .in_rect(
             Rect::new(
                 vec2(

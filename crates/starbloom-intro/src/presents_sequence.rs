@@ -12,7 +12,11 @@ pub(crate) struct PresentsSequencePlugin;
 #[sided(Client)]
 impl Plugin<ClientPlugin> for PresentsSequencePlugin {
     fn create(&self, _world: &mut World, schedule: &mut Schedule) {
-        schedule.add_systems(all_the_text_stuff_in_one_system.in_set(IntroState::Presents).after(clear_background));
+        schedule.add_systems(
+            all_the_text_stuff_in_one_system
+                .in_set(IntroState::Presents)
+                .after(clear_background),
+        );
     }
 }
 
@@ -37,13 +41,15 @@ fn all_the_text_stuff_in_one_system(
             .text(&text)
             .color(Color::GREEN)
             .size(3.)
-            .font("Pixelify Sans");
+            .font("Pixelify Sans")
+            .filter(TextureFilter::Nearest);
 
         if *progress > 0.3 {
             renderer
                 .text("John Schiefelbein")
                 .color(Color::WHITE)
                 .font("Pixelify Sans")
+                .filter(TextureFilter::Nearest)
                 .in_rect(
                     Rect::new(
                         Vec2::ZERO,
@@ -58,6 +64,7 @@ fn all_the_text_stuff_in_one_system(
                 .text("Presents")
                 .color(Color::WHITE)
                 .font("Pixelify Sans")
+                .filter(TextureFilter::Nearest)
                 .in_rect(
                     Rect::new(
                         vec2(0., frame_data.screen_size.y / 2.),

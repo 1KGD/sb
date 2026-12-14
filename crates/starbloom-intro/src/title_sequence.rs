@@ -79,6 +79,7 @@ fn render_title(
             1.,
             1. - (*age * f32::consts::PI).cos().powi(2),
         ]))
+        .filter(TextureFilter::Nearest)
         .in_rect(screen_rect, Align::MiddleCenter);
     *age += frame_data.delta / SEQUENCE_TIME;
 
