@@ -94,7 +94,7 @@ fn render_player_names(
         renderer
             .text(&remote.name)
             .in_rect(rect, Align::BottomCenter)
-            .font("Pixelify Sans".to_owned())
+            .font("Pixelify Sans")
             .size(PLAYER_NAME_FNT_SIZE);
     }
 }
@@ -130,6 +130,6 @@ fn update_local_player(
             **pos = **pos + motion.normalize() * PLAYER_SPEED * frame_data.delta;
         }
 
-        main_camera.center(**pos, frame_data.screen_size);
+        main_camera.center(**pos);
     }
 }

@@ -1541,9 +1541,9 @@ dependencies = [
 
 [[package]]
 name = "egor"
-version = "0.12.0"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f5086e8fe9c84942e6b6933813957208a07a0a90b3256ae3cc304bfa31c1885"
+checksum = "e81897821dfb94a3a6e860e7c66bc15797468dbc42c7e56fda256b27811a5cdd"
 dependencies = [
  "color",
  "cosmic-text 0.14.2",
@@ -1558,9 +1558,9 @@ dependencies = [
 
 [[package]]
 name = "egor_app"
-version = "0.12.0"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c0f07dd907300af3ab542fc9e00d436fc9bbcdf86e8f20da8be9decbbed9b62"
+checksum = "dea36fa7aba00f8d33c5baa62353bf30e1a7e80a1218f307cc1fea21774010f5"
 dependencies = [
  "pollster",
  "wasm-bindgen",
@@ -1571,9 +1571,9 @@ dependencies = [
 
 [[package]]
 name = "egor_render"
-version = "0.12.0"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "303e45a00be17f1746614be2e2d1797507eda27aa73235ea898511b65e7122d0"
+checksum = "89ee5c81e90a3568fa7be0a64a1d14dab53e24060380796a3061761268fb84a1"
 dependencies = [
  "bytemuck",
  "image",

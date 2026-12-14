@@ -14,10 +14,9 @@ impl Plugin<ClientPlugin> for MapClientPlugin {
 fn request_chunks(
     mut requests: MessageWriter<ChunkRequest>,
     main_camera: Res<MainCamera>,
-    frame_data: Res<FrameData>,
     mut manager: ResMut<ChunkManager>,
 ) {
-    let viewport: Rect = main_camera.viewport(frame_data.screen_size);
+    let viewport: Rect = main_camera.viewport();
 
     let min: IVec2 = (viewport.min() / consts::CHUNK_SIZE).as_ivec2() - IVec2::ONE;
     let max: IVec2 = (viewport.max() / consts::CHUNK_SIZE).as_ivec2() + IVec2::ONE;
@@ -38,11 +37,10 @@ fn request_chunks(
 fn cull_chunks(
     mut commands: Commands,
     chunks: Query<(Entity, &Chunk)>,
-    frame_data: Res<FrameData>,
     main_camera: Res<MainCamera>,
     mut manager: ResMut<ChunkManager>,
 ) {
-    let viewport: Rect = main_camera.viewport(frame_data.screen_size);
+    let viewport: Rect = main_camera.viewport();
     for (entity, chunk) in chunks {
         if chunk.should_be_culled(viewport) {
             commands.entity(entity).despawn();

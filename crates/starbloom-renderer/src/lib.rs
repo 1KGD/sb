@@ -9,7 +9,6 @@ pub const MIN_DIMENSION: IVec2 = ivec2((1.77777 * 256.) as i32 + 1, 256);
 pub struct FrameData {
     pub screen_size: Vec2,
     pub delta: f32,
-    pub frame: u64,
 }
 
 impl From<&FrameContext<'_>> for FrameData {
@@ -17,7 +16,6 @@ impl From<&FrameContext<'_>> for FrameData {
         Self {
             screen_size: MIN_DIMENSION.as_vec2(),
             delta: ctx.timer.delta.clamp(0., 1. / 16.), // No massive jumps
-            frame: ctx.timer.frame,
         }
     }
 }

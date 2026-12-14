@@ -37,13 +37,13 @@ fn all_the_text_stuff_in_one_system(
             .text(&text)
             .color(Color::GREEN)
             .size(3.)
-            .font("Pixelify Sans".to_owned());
+            .font("Pixelify Sans");
 
         if *progress > 0.3 {
             renderer
                 .text("John Schiefelbein")
                 .color(Color::WHITE)
-                .font("Pixelify Sans".to_owned())
+                .font("Pixelify Sans")
                 .in_rect(
                     Rect::new(
                         Vec2::ZERO,
@@ -57,7 +57,7 @@ fn all_the_text_stuff_in_one_system(
             renderer
                 .text("Presents")
                 .color(Color::WHITE)
-                .font("Pixelify Sans".to_owned())
+                .font("Pixelify Sans")
                 .in_rect(
                     Rect::new(
                         vec2(0., frame_data.screen_size.y / 2.),

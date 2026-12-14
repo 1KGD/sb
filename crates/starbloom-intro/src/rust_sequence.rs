@@ -42,7 +42,7 @@ fn render_ferris(
 
     renderer
         .text("Made with Rust")
-        .font("Pixelify Sans".to_owned())
+        .font("Pixelify Sans")
         .color(Color::WHITE)
         .in_rect(
             Rect::new(

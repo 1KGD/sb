@@ -46,24 +46,23 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
     fonts.families.append(&mut newfam);
 
     let mut offscreen: Option<OffscreenTarget> = None;
-    let mut offscreen_texture: Option<Texture> = None;
+
+    let mut frame: u128 = 0;
 
     App::new()
         .title(&title)
         .run(move |ctx: &mut FrameContext<'_>| {
-            if ctx.timer.frame == 0 {
+            if frame == 0 {
                 offscreen = Some(
                     ctx.gfx
                         .create_offscreen(MIN_DIMENSION.x as u32, MIN_DIMENSION.y as u32),
                 );
 
-                offscreen_texture = Some(ctx.gfx.offscreen_as_texture(offscreen.as_mut().unwrap()));
-
                 ctx.gfx
                     .load_font(include_bytes!("../../assets/fonts/PS.ttf"));
 
                 ctx.egui_ctx.set_fonts(fonts.clone());
-            } else if ctx.timer.frame == 1 {
+            } else if frame == 1 {
                 ctx.egui_ctx.tessellation_options_mut(
                     |options: &mut egui::epaint::TessellationOptions| {
                         options.round_line_segments_to_pixels = true;
@@ -115,6 +114,10 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
 
             ctx.gfx
                 .render_offscreen(offscreen.as_mut().unwrap(), |gfx: &mut Graphics<'_>| {
+                    if !world.contains_non_send::<MainCamera>() {
+                        world.insert_resource(MainCamera::new(*gfx.camera()));
+                    }
+
                     world.get_non_send_mut::<Renderer<'_>>().unwrap().0 =
                         (&raw mut *gfx) as *mut Graphics<'_>; // I DON'T WANT TO TALK ABOUT IT, OK?
 
@@ -135,15 +138,18 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
                     "FPS: {}\nDELTA: {}\nFRAME: {}",
                     ctx.timer.fps,
                     (ctx.timer.delta * 1000.).round() / 1000.,
-                    ctx.timer.frame
+                    frame
                 ));
             });
 
             let (dim, pos) = compute_offscreen_texture_scale(ctx.gfx.screen_size());
             ctx.gfx
                 .rect()
-                .texture(offscreen_texture.as_ref().unwrap())
+                .texture(offscreen.as_mut().unwrap().texture())
+                .filter(TextureFilter::Nearest)
                 .size(dim)
                 .at(pos);
+
+            frame += 1;
         });
 }
