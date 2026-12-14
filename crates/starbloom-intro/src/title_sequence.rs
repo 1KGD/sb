@@ -72,7 +72,7 @@ fn render_title(
     let screen_rect: Rect = Rect::new(Vec2::ZERO, frame_data.screen_size);
     renderer
         .text("STARBLOOM")
-        .font("Pixelify Sans".to_owned())
+        .font("Pixelify Sans")
         .color(Color::new([
             1.,
             1.,
