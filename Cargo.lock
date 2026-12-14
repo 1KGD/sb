@@ -532,7 +532,7 @@ dependencies = [
  "indexmap",
  "log",
  "nonmax",
- "rand 0.10.4",
+ "rand 0.10.5",
  "serde",
  "slotmap",
  "smallvec",
@@ -4213,9 +4213,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.10.4"
+version = "0.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 dependencies = [
  "chacha20",
  "getrandom 0.4.3",
@@ -5062,7 +5062,7 @@ dependencies = [
  "naia-server",
  "naia-shared",
  "openssl",
- "rand 0.10.4",
+ "rand 0.10.5",
  "starbloom-bootstrap",
  "starbloom-core-client",
  "starbloom-core-server",
@@ -5161,7 +5161,7 @@ version = "0.6.16"
 dependencies = [
  "bevy_ecs",
  "egor",
- "rand 0.10.4",
+ "rand 0.10.5",
  "starbloom-core-client",
  "starbloom-core-shared",
 ]
