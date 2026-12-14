@@ -5,13 +5,17 @@ use starbloom_base::*;
 pub struct CameraPlugin;
 
 impl Plugin<ClientPlugin> for CameraPlugin {
-    fn create(&self, world: &mut World, _schedule: &mut Schedule) {
-        world.insert_resource(MainCamera::default());
-    }
+    fn create(&self, _world: &mut World, _schedule: &mut Schedule) {}
 }
 
-#[derive(Resource, Default)]
+#[derive(Resource)]
 pub struct MainCamera(Camera);
+
+impl MainCamera {
+    pub fn new(camera: Camera) -> Self {
+        Self(camera)
+    }
+}
 
 impl std::ops::Deref for MainCamera {
     type Target = Camera;
