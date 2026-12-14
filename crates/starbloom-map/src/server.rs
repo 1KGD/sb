@@ -15,7 +15,7 @@ fn spawn_requested_chunks(
     worldgen_provider: NonSend<WorldgenProvider>,
 ) {
     for request in requests.read() {
-        debug!("Spawned chunk at {}", request.0);
+        //debug!("Spawned chunk at {}", request.0);
         commands.spawn(Chunk {
             pos: request.0,
             tiles: Some(worldgen_provider.generate_chunk_data(request.0)),
