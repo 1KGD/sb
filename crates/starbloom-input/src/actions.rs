@@ -6,15 +6,20 @@ pub enum Action {
     Down,
     Left,
     Right,
+
+    Pause,
 }
 
 static ACTION_KEYMAP: std::sync::LazyLock<Vec<(Action, Vec<KeyCode>)>> =
     std::sync::LazyLock::new(|| {
         vec![
+            // Movement
             (Action::Up, vec![KeyCode::ArrowUp, KeyCode::KeyW]),
             (Action::Down, vec![KeyCode::ArrowDown, KeyCode::KeyS]),
             (Action::Left, vec![KeyCode::ArrowLeft, KeyCode::KeyA]),
             (Action::Right, vec![KeyCode::ArrowRight, KeyCode::KeyD]),
+            // Other
+            (Action::Pause, vec![KeyCode::Escape]),
         ]
     });
 

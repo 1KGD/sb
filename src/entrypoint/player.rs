@@ -102,7 +102,7 @@ fn render_player_names(
 #[sided(Client)]
 fn update_local_player(
     mut query: Query<&mut Position, With<LocalPlayer>>,
-    mut main_camera: ResMut<MainCamera>,
+    mut main_camera: If<ResMut<MainCamera>>,
     input: Res<InputCtx>,
     frame_data: Res<FrameData>,
 ) {

@@ -17,6 +17,18 @@ fn compute_offscreen_texture_scale(screen_size: Vec2) -> (Vec2, Vec2) {
     return (dim, (screen_size - dim) / 2.);
 }
 
+#[inline]
+fn regester_egui_font(fonts: &mut egui::FontDefinitions, name: &str, data: &'static [u8]) {
+    fonts
+        .font_data
+        .insert(name.to_owned(), egui::FontData::from_static(data).into());
+
+    let mut newfam: std::collections::BTreeMap<egui::FontFamily, Vec<String>> =
+        std::collections::BTreeMap::new();
+    newfam.insert(egui::FontFamily::Name(name.into()), vec![name.to_owned()]);
+    fonts.families.append(&mut newfam);
+}
+
 pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
     let title: String = format!("STARBOOM v{}{}", VERSION, if modded { "*" } else { "" });
 
@@ -32,18 +44,17 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
     world.insert_non_send(Renderer::new());
 
     let mut fonts: egui::FontDefinitions = egui::FontDefinitions::default();
-    fonts.font_data.insert(
-        "Pixelify Sans".to_owned(),
-        egui::FontData::from_static(include_bytes!("../../assets/fonts/PS.ttf")).into(),
-    );
 
-    let mut newfam: std::collections::BTreeMap<egui::FontFamily, Vec<String>> =
-        std::collections::BTreeMap::new();
-    newfam.insert(
-        egui::FontFamily::Name("Pixelify Sans".into()),
-        vec!["Pixelify Sans".to_owned()],
+    regester_egui_font(
+        &mut fonts,
+        "Pixelify Sans",
+        include_bytes!("../../assets/fonts/PS.ttf"),
     );
-    fonts.families.append(&mut newfam);
+    regester_egui_font(
+        &mut fonts,
+        "Nothing You Could Do",
+        include_bytes!("../../assets/fonts/NYCD.ttf"),
+    );
 
     let mut offscreen: Option<OffscreenTarget> = None;
 
@@ -74,7 +85,10 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
                     style.text_styles = [
                         (
                             egui::TextStyle::Heading,
-                            egui::FontId::new(32., egui::FontFamily::Name("Pixelify Sans".into())),
+                            egui::FontId::new(
+                                32.,
+                                egui::FontFamily::Name("Nothing You Could Do".into()),
+                            ),
                         ),
                         (
                             egui::TextStyle::Body,
@@ -114,10 +128,6 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
 
             ctx.gfx
                 .render_offscreen(offscreen.as_mut().unwrap(), |gfx: &mut Graphics<'_>| {
-                    if !world.contains_non_send::<MainCamera>() {
-                        world.insert_resource(MainCamera::new(*gfx.camera()));
-                    }
-
                     world.get_non_send_mut::<Renderer<'_>>().unwrap().0 =
                         (&raw mut *gfx) as *mut Graphics<'_>; // I DON'T WANT TO TALK ABOUT IT, OK?
 
@@ -129,6 +139,10 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
                     schedule.run(&mut world);
 
                     world.get_non_send_mut::<Renderer<'_>>().unwrap().0 = std::ptr::null_mut(); // Look, I'm being safe, OK?
+
+                    if !world.contains_non_send::<MainCamera>() {
+                        world.insert_resource(MainCamera::new(*gfx.camera()));
+                    }
                 });
             world.get_non_send_mut::<Egui>().unwrap().0 = std::ptr::null_mut();
 

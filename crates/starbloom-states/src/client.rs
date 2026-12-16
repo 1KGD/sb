@@ -23,6 +23,7 @@ pub enum ClientState {
     Intro,
     MainMenu,
     Mainloop,
+    PauseMenu,
 }
 
 pub struct ClientStepPlugin;
@@ -73,6 +74,7 @@ impl Plugin<ClientPlugin> for ClientStatePlugin {
         manager.configure(schedule, ClientState::Intro);
         manager.configure(schedule, ClientState::MainMenu);
         manager.configure(schedule, ClientState::Mainloop);
+        manager.configure(schedule, ClientState::PauseMenu);
         world.insert_resource(manager);
         schedule.add_systems(on_state_switch);
     }
