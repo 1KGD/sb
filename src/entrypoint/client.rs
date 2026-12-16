@@ -128,6 +128,10 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
 
             ctx.gfx
                 .render_offscreen(offscreen.as_mut().unwrap(), |gfx: &mut Graphics<'_>| {
+                    if !world.contains_non_send::<MainCamera>() {
+                        world.insert_resource(MainCamera::new(*gfx.camera()));
+                    }
+
                     world.get_non_send_mut::<Renderer<'_>>().unwrap().0 =
                         (&raw mut *gfx) as *mut Graphics<'_>; // I DON'T WANT TO TALK ABOUT IT, OK?
 
@@ -139,10 +143,6 @@ pub fn main(mut world: World, mut schedule: Schedule, modded: bool) {
                     schedule.run(&mut world);
 
                     world.get_non_send_mut::<Renderer<'_>>().unwrap().0 = std::ptr::null_mut(); // Look, I'm being safe, OK?
-
-                    if !world.contains_non_send::<MainCamera>() {
-                        world.insert_resource(MainCamera::new(*gfx.camera()));
-                    }
                 });
             world.get_non_send_mut::<Egui>().unwrap().0 = std::ptr::null_mut();
 

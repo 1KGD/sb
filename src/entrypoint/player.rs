@@ -102,34 +102,32 @@ fn render_player_names(
 #[sided(Client)]
 fn update_local_player(
     mut query: Query<&mut Position, With<LocalPlayer>>,
-    mut main_camera: If<ResMut<MainCamera>>,
-    input: Res<InputCtx>,
-    frame_data: Res<FrameData>,
+    mut client: MutClientCtx,
 ) {
     if let Ok(mut pos) = query.single_mut() {
         let mut motion: Vec2 = Vec2::ZERO;
 
-        if input.action_held(Action::Down) {
+        if client.input.action_held(Action::Down) {
             motion.y += 1.;
         }
 
-        if input.action_held(Action::Up) {
+        if client.input.action_held(Action::Up) {
             motion.y -= 1.;
         }
 
-        if input.action_held(Action::Left) {
+        if client.input.action_held(Action::Left) {
             motion.x -= 1.;
         }
 
-        if input.action_held(Action::Right) {
+        if client.input.action_held(Action::Right) {
             motion.x += 1.;
         }
 
         // Don't use an expensive square root if you don't need it.
         if motion.distance_squared(Vec2::ZERO) != 0. {
-            **pos = **pos + motion.normalize() * PLAYER_SPEED * frame_data.delta;
+            **pos = **pos + motion.normalize() * PLAYER_SPEED * client.frame.delta;
         }
 
-        main_camera.center(**pos);
+        client.camera.center(**pos);
     }
 }

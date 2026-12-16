@@ -8,6 +8,7 @@ repository.workspace = true
 
 [dependencies]
 egor.workspace = true
+bevy_ecs.workspace = true
 starbloom-renderer = { workspace = true, optional = true }
 starbloom-camera = { workspace = true, optional = true }
 starbloom-bootstrap = { workspace = true, optional = true }

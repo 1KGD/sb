@@ -5114,6 +5114,7 @@ dependencies = [
 name = "starbloom-core-client"
 version = "0.7.0"
 dependencies = [
+ "bevy_ecs",
  "egor",
  "starbloom-bootstrap",
  "starbloom-camera",
